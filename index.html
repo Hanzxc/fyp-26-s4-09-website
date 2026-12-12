@@ -66,8 +66,9 @@
           <p class="lead">
             Two offline Android apps for developers who build face authentication. The Biometric Test App runs face
             login attempts and records score and timing telemetry. The Security Analyst Tool checks those runs for
-            timing leaks, photo spoofing and weak thresholds, then suggests plain-language fixes. The Analyst Tool
-            only recommends changes; demo switches in the Test App let you see those fixes in action.
+            timing leaks, photo spoofing, error rates and missing lockouts, then recommends plain-language fixes for
+            developers to apply in their own code. The tool only analyses and recommends; it does not modify or
+            harden the app being tested.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#screens">Browse the screens</a>
@@ -79,7 +80,7 @@
         <div class="preview" aria-label="Preview of the two apps: a face scan scoring 0.82 in 412 ms, and a chart showing near misses take longer to reject">
           <div class="phone phone-back" aria-hidden="true">
             <div class="phone-head">
-              <span>Mitigations off</span>
+              <span>Test App · P01</span>
               <span class="mono muted">14 / 40</span>
             </div>
             <div class="scan">
@@ -206,9 +207,9 @@
           </li>
           <li class="step">
             <span class="step-no mono">04</span>
-            <h3>Recommend and verify</h3>
-            <p>A rule engine explains each finding and suggests a fix. The Analyst Tool cannot change an app itself;
-              demo switches in the Test App let you re-run with fixes on and compare both runs side by side.</p>
+            <h3>Recommend</h3>
+            <p>A rule engine explains each finding and suggests a plain-language fix. The tool only recommends
+              changes; developers apply the fixes themselves in their own apps.</p>
           </li>
         </ol>
       </div>
@@ -266,14 +267,6 @@
               <li>Runs repeated attempts in a row to collect samples and test repeated guessing</li>
               <li>Exports each run as a versioned session.json file with no face images</li>
             </ul>
-            <p class="build-label">Demo mitigation switches (off by default)</p>
-            <p class="build-note">Built into the Test App for demonstration only, so baseline and mitigated runs can
-              be compared on the same phone.</p>
-            <ul class="feature-list">
-              <li>A fixed response time, so timing no longer shows how close a face came</li>
-              <li>A blink check that rejects printed and on-screen photos</li>
-              <li>A lockout after too many failed attempts in a row</li>
-            </ul>
           </article>
           <article class="app">
             <div class="app-head">
@@ -287,8 +280,7 @@
               <li>Charts attempt timings and similarity score distributions</li>
               <li>Tests whether accepted and rejected attempts take different amounts of time</li>
               <li>Reports photo spoof acceptance rate, false accept and false reject rates, and consecutive failures</li>
-              <li>Lists findings by severity with plain-language recommendations (advice only; never modifies an app)</li>
-              <li>Compares a run with demo mitigations off against a run with them on</li>
+              <li>Lists findings by severity with plain-language recommendations (advice only; never modifies or hardens an app)</li>
               <li>Exports a report and lets the analyst delete sessions that are no longer needed</li>
             </ul>
           </article>
@@ -306,12 +298,12 @@
               across both apps. Switch tabs below and select any screen to inspect it full size.</p>
           </div>
           <div class="tab-group" role="tablist" aria-label="Choose app screens">
-            <button class="tab-btn" type="button" role="tab" id="tab-test" aria-selected="true" aria-controls="panel-test">Biometric Test App (6)</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-test" aria-selected="true" aria-controls="panel-test">Biometric Test App (4)</button>
             <button class="tab-btn" type="button" role="tab" id="tab-analyst" aria-selected="false" aria-controls="panel-analyst">Security Analyst Tool (6)</button>
           </div>
         </div>
 
-        <div id="panel-test" class="wireframe-grid" role="tabpanel" aria-labelledby="tab-test">
+        <div id="panel-test" class="wireframe-grid wireframe-grid-4" role="tabpanel" aria-labelledby="tab-test">
           <button class="wf-card" type="button" data-zoom="assets/wireframes/US01_ConsentScreen.png" data-title="US01 · Consent screen" data-caption="Explains what face data is collected and records participant consent before the front camera can open.">
             <div class="wf-frame">
               <img src="assets/wireframes/US01_ConsentScreen.png" alt="Consent screen wireframe showing data notice, participant code input and consent checkbox" loading="lazy">
@@ -334,14 +326,14 @@
             </div>
           </button>
 
-          <button class="wf-card" type="button" data-zoom="assets/wireframes/US04_SessionSetupScreen.png" data-title="US04 · Session setup" data-caption="Lets the tester pick an enrolled participant, starting scenario (genuine, impostor or photo spoof) and planned attempt count before locking the run settings.">
+          <button class="wf-card" type="button" data-zoom="assets/wireframes/US03_ParticipantListScreen.png" data-title="US03 · Manage participants" data-caption="Lists enrolled participants by code with attempt counts, re-enrolment, and a confirmation dialog for permanent deletion.">
             <div class="wf-frame">
-              <img src="assets/wireframes/US04_SessionSetupScreen.png" alt="Session setup screen wireframe with participant dropdown, scenario radio buttons and attempt count" loading="lazy">
+              <img src="assets/wireframes/US03_ParticipantListScreen.png" alt="Participant list wireframe showing P01, P02, P03 with Re-enrol, Delete actions and confirmation dialog" loading="lazy">
             </div>
             <div class="wf-meta">
-              <span class="wf-tag mono">US04 · SessionSetupScreen</span>
-              <h3>Session setup</h3>
-              <p>Picks a participant, starting scenario and batch size before starting a run.</p>
+              <span class="wf-tag mono">US03 · ParticipantListScreen</span>
+              <h3>Manage participants</h3>
+              <p>Lists enrolled codes with re-enrolment and full cascade deletion.</p>
             </div>
           </button>
 
@@ -353,28 +345,6 @@
               <span class="wf-tag mono">US07 · AuthenticationScreen</span>
               <h3>Attempt and step timings</h3>
               <p>Shows the match score, decision and monotonic clock timing for each step.</p>
-            </div>
-          </button>
-
-          <button class="wf-card" type="button" data-zoom="assets/wireframes/US06_SettingsScreen.png" data-title="US06, US11-US13 · Threshold and demo switches" data-caption="Sets the cosine similarity threshold and toggles the three demo mitigation switches (fixed response time, blink liveness check, failed-attempt lockout) between runs.">
-            <div class="wf-frame">
-              <img src="assets/wireframes/US06_SettingsScreen.png" alt="Settings screen wireframe with match threshold slider and three mitigation switches off by default" loading="lazy">
-            </div>
-            <div class="wf-meta">
-              <span class="wf-tag mono">US06, US11-13 · SettingsScreen</span>
-              <h3>Threshold and switches</h3>
-              <p>Adjusts the match threshold and the three demo mitigation switches between runs.</p>
-            </div>
-          </button>
-
-          <button class="wf-card" type="button" data-zoom="assets/wireframes/US10_ExportScreen.png" data-title="US10 · Export telemetry" data-caption="Exports ended sessions as versioned session.json with active mitigation settings and a SHA-256 checksum, containing participant codes only.">
-            <div class="wf-frame">
-              <img src="assets/wireframes/US10_ExportScreen.png" alt="Export screen wireframe listing completed sessions with Save to device and Share buttons" loading="lazy">
-            </div>
-            <div class="wf-meta">
-              <span class="wf-tag mono">US10 · ExportScreen</span>
-              <h3>Export telemetry</h3>
-              <p>Saves or shares ended runs as checksummed JSON without face images.</p>
             </div>
           </button>
         </div>
@@ -413,6 +383,17 @@
             </div>
           </button>
 
+          <button class="wf-card" type="button" data-zoom="assets/wireframes/US18_FindingsScreen.png" data-title="US18-US21 · Security checks" data-caption="Expandable check cards for timing side channels, photo spoofing, error rates (FAR/FRR) and repeated failed attempts.">
+            <div class="wf-frame">
+              <img src="assets/wireframes/US18_FindingsScreen.png" alt="Findings checks view wireframe showing expandable Timing side channel, Photo spoofing, Error rates and Repeated attempts cards" loading="lazy">
+            </div>
+            <div class="wf-meta">
+              <span class="wf-tag mono">US18-21 · FindingsScreen</span>
+              <h3>Security checks</h3>
+              <p>Runs automated checks for timing leaks, spoofs, error rates and lockouts.</p>
+            </div>
+          </button>
+
           <button class="wf-card" type="button" data-zoom="assets/wireframes/US23_FindingsScreen.png" data-title="US23 · Findings and recommendations" data-caption="Lists detected issues ordered by severity and shows the plain-language recommendation and reason matched from rules.json.">
             <div class="wf-frame">
               <img src="assets/wireframes/US23_FindingsScreen.png" alt="Findings screen wireframe showing High and Medium cards with What to change and Why advice" loading="lazy">
@@ -421,17 +402,6 @@
               <span class="wf-tag mono">US23 · FindingsScreen</span>
               <h3>Findings and advice</h3>
               <p>Ranks issues by severity and explains what to change and why.</p>
-            </div>
-          </button>
-
-          <button class="wf-card" type="button" data-zoom="assets/wireframes/US24_ComparisonScreen.png" data-title="US24 · Compare runs (off vs on)" data-caption="Places a baseline run next to a mitigated run to verify whether timing gaps, photo spoof acceptance and lockout findings are resolved.">
-            <div class="wf-frame">
-              <img src="assets/wireframes/US24_ComparisonScreen.png" alt="Comparison screen wireframe comparing metrics and finding statuses with mitigations off and on" loading="lazy">
-            </div>
-            <div class="wf-meta">
-              <span class="wf-tag mono">US24 · ComparisonScreen</span>
-              <h3>Compare runs</h3>
-              <p>Puts baseline and mitigated runs side by side to check each fix.</p>
             </div>
           </button>
 
@@ -456,11 +426,11 @@
         <p class="section-lead">Each one comes from how face login gets broken in practice. The first three are
           checked from the telemetry; the last two are blocked by how the apps handle data.</p>
 
-        <div class="threats" role="table" aria-label="Attacks, what the tool does, and the fix">
+        <div class="threats" role="table" aria-label="Attacks, what the tool does, and the recommended fix or safeguard">
           <div class="threat threat-head" role="row">
             <span role="columnheader">Attack</span>
             <span role="columnheader">What the tool does</span>
-            <span role="columnheader">Fix or safeguard</span>
+            <span role="columnheader">Recommended fix or safeguard</span>
           </div>
           <div class="threat" role="row">
             <div role="cell">
@@ -570,19 +540,6 @@
           </dl>
         </div>
 
-        <div class="arch-block">
-          <h3>System architecture</h3>
-          <p class="arch-lead">Intended two-app BCE architecture linking the Biometric Test App and Security Analyst
-            Tool over a single offline session.json handoff. Select the diagram to inspect it full size.</p>
-          <button class="arch-figure" type="button" data-zoom="assets/architecture.png" data-title="System Architecture Diagram" data-caption="Two offline Android apps structured with Boundary, Control and Entity layers, sharing ui-common and exchanging checksummed session.json telemetry.">
-            <img src="assets/architecture.png" alt="System architecture diagram showing Biometric Test App and Security Analyst Tool BCE layers linked by session.json" loading="lazy">
-            <span class="arch-cap">
-              <span>Figure from Design Specification v0.5 (Section 3.3)</span>
-              <span class="mono">Click to zoom</span>
-            </span>
-          </button>
-        </div>
-
         <div class="compare-block">
           <h3>How it compares to existing tools</h3>
           <div class="table-scroll">
@@ -658,8 +615,7 @@
             <ul class="feature-list">
               <li>Local Room databases for both apps and Android Keystore encryption for embeddings</li>
               <li>Per-step monotonic clock timings, Mann-Whitney U timing leak check and lockout check</li>
-              <li>Externalised rules.json catalogue, demo mitigation switches (US11-US13) and off-vs-on comparison (US24)</li>
-              <li>PDF report export (US25) and full audit logging</li>
+              <li>Externalised rules.json catalogue, PDF report export (US25) and local audit logging</li>
               <li>JUnit 5 unit tests, Room instrumented tests and physical-phone timing verification</li>
             </ul>
           </article>
@@ -673,8 +629,8 @@
           </div>
           <div>
             <h3>Scope boundaries</h3>
-            <p>The tool only reports weaknesses covered by its checks and only recommends fixes. It does not discover
-              unknown vulnerability classes or modify the app being tested.</p>
+            <p>The tool only reports weaknesses covered by its checks and only recommends fixes. There is no hardened
+              app, and the tool does not modify or fix the app being tested.</p>
           </div>
         </div>
       </div>
@@ -803,7 +759,7 @@
     <p class="wrap copyright">© 2026 FYP-26-S4-09</p>
   </footer>
 
-  <!-- full-size viewer for wireframes and architecture diagram -->
+  <!-- full-size wireframe viewer -->
   <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-inner">
       <div class="lightbox-bar">
@@ -832,7 +788,7 @@
       });
     });
 
-    // click-to-zoom dialog for wireframes and architecture diagram
+    // click-to-zoom dialog for wireframes
     const dialog = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightbox-img');
     const lbTitle = document.getElementById('lightbox-title');

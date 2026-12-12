@@ -5,5 +5,5 @@ Static marketing and documentation site for **Biometric Authentication Security 
 ## Structure
 
 - `index.html`, `style.css` - Single-page site covering the problem, workflow, both apps, Material 3 wireframes, threat model, PDPA privacy safeguards, BCE architecture, mid-point prototype status, Week 10 documentation downloads, and team.
-- `assets/` - Institution logos, system architecture diagram (`architecture.png`), and 12 selected wireframe screens (`assets/wireframes/`).
+- `assets/` - Institution logos and 10 selected wireframe screens (`assets/wireframes/`).
 - `docs/` - Read-only PDF exports of the Week 10 submission deliverables (Design Specification, Preliminary Technical Manual, Preliminary User Manual, and Presentation Slides).
