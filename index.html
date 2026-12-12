@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Biometric Authentication Security Tool · FYP-26-S4-09</title>
-  <meta name="description" content="Two Android apps that test face login, time every attempt and explain security weaknesses to developers in plain language. Everything runs on the phone. CSIT321 Final Year Project by group FYP-26-S4-09.">
+  <meta name="description" content="Two offline Android apps that test face login, time attempts and explain security weaknesses to developers in plain language. CSIT321 Final Year Project by group FYP-26-S4-09.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
@@ -25,9 +25,10 @@
       <nav class="nav-links" aria-label="Sections">
         <a href="#how">How it works</a>
         <a href="#apps">The apps</a>
+        <a href="#screens">Screens</a>
         <a href="#threats">Threats</a>
-        <a href="#privacy">Privacy</a>
         <a href="#built">Tech</a>
+        <a href="#docs">Docs</a>
         <a href="#team">Team</a>
       </nav>
 
@@ -41,10 +42,12 @@
           <a href="#how">How it works</a>
           <a href="#users">Who it's for</a>
           <a href="#apps">The apps</a>
+          <a href="#screens">Screens</a>
           <a href="#threats">Threats</a>
           <a href="#privacy">Privacy</a>
           <a href="#built">Tech</a>
-          <a href="#scope">Scope</a>
+          <a href="#scope">Progress and scope</a>
+          <a href="#docs">Documentation</a>
           <a href="#team">Team</a>
           <a href="https://github.com/SpycrabSXL/October-2026-SIM-UOW-FYP">GitHub</a>
         </nav>
@@ -58,21 +61,21 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-text">
-          <p class="kicker">CSIT321 Final Year Project</p>
+          <p class="kicker">CSIT321 Final Year Project · Project CSIT-26-S4-14</p>
           <h1>Find the weak spots in face login before attackers do</h1>
           <p class="lead">
-            Two Android apps for developers who use face authentication. The Biometric Test App runs face login
-            attempts and times every step. The Security Analyst Tool reads those timings, looks for leaks and photo
-            spoofing, and explains each fix in plain language. Then you switch the fixes on, test again and see
-            whether they worked.
+            Two offline Android apps for developers who build face authentication. The Biometric Test App runs face
+            login attempts and records score and timing telemetry. The Security Analyst Tool checks those runs for
+            timing leaks, photo spoofing and weak thresholds, then suggests plain-language fixes. The Analyst Tool
+            only recommends changes; demo switches in the Test App let you see those fixes in action.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#how">See how it works</a>
-            <a class="btn btn-secondary" href="#apps">Meet the two apps</a>
+            <a class="btn btn-primary" href="#screens">Browse the screens</a>
+            <a class="btn btn-secondary" href="#docs">Week 10 docs</a>
           </div>
         </div>
 
-        <!-- product preview, built in HTML until real screenshots exist -->
+        <!-- product preview showing the two-app workflow in the group palette -->
         <div class="preview" aria-label="Preview of the two apps: a face scan scoring 0.82 in 412 ms, and a chart showing near misses take longer to reject">
           <div class="phone phone-back" aria-hidden="true">
             <div class="phone-head">
@@ -133,28 +136,44 @@
 
     <!-- problem -->
     <section id="problem" class="section">
-      <div class="wrap split">
-        <div class="split-head">
-          <h2>Where face login goes wrong</h2>
-          <p class="section-lead">Most apps hand face login to the phone and trust whatever comes back, so nobody
-            checks how long a rejection takes or whether a photo would get through.</p>
+      <div class="wrap">
+        <div class="split">
+          <div class="split-head">
+            <h2>Where face login goes wrong</h2>
+            <p class="section-lead">More developers now build mobile features with AI help and little security
+              background. Studies in our proposal found that about 1 in 4 AI-generated code samples carried at least
+              one weakness, and developers felt more confident in code that was actually insecure.</p>
+          </div>
+          <div class="rows">
+            <article class="row">
+              <h3>Timing leaks</h3>
+              <p>If a near match takes longer to reject than a stranger's face, an attacker who times each attempt
+                learns how close they came from every failure.</p>
+            </article>
+            <article class="row">
+              <h3>Photo spoofing</h3>
+              <p>A face matcher without a liveness check can accept a printed photo or a picture pulled from social
+                media on another phone.</p>
+            </article>
+            <article class="row">
+              <h3>Hidden decisions</h3>
+              <p>Android's built-in BiometricPrompt hides step timings and similarity scores, so developers cannot see
+                how a login decision was made.</p>
+            </article>
+          </div>
         </div>
-        <div class="rows">
-          <article class="row">
-            <h3>Timing leaks</h3>
-            <p>If a near match takes longer to reject than a stranger's face, an attacker who times each try learns
-              something from every failure.</p>
-          </article>
-          <article class="row">
-            <h3>Photo spoofing</h3>
-            <p>A face pipeline without a proper liveness check may accept a printed photo, or a picture held up on
-              another phone.</p>
-          </article>
-          <article class="row">
-            <h3>Hard to see</h3>
-            <p>Android's built-in face prompt hides how it decides, and many app developers have no security
-              background to read the numbers anyway.</p>
-          </article>
+
+        <div class="mission-grid">
+          <div class="mission-card">
+            <p class="mission-label">Mission</p>
+            <p>Give mobile developers an offline tool to test face authentication for timing leaks, photo spoofing
+              and lockout gaps, and suggest plain-language fixes.</p>
+          </div>
+          <div class="mission-card">
+            <p class="mission-label">Vision</p>
+            <p>Make basic biometric security testing practical for everyday app developers without requiring a
+              dedicated security team.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -163,30 +182,33 @@
     <section id="how" class="section section-tint">
       <div class="wrap">
         <h2>How it works</h2>
+        <p class="section-lead">Data moves in one direction, from the Test App to the Analyst Tool. Developers with
+          their own face authentication apps can also write the same JSON format and import it into the Analyst
+          Tool.</p>
         <ol class="steps">
           <li class="step">
             <span class="step-no mono">01</span>
             <h3>Test</h3>
-            <p>A tester runs face login attempts with participants who have given consent. The Biometric Test App
-              records the result and timing of every attempt.</p>
+            <p>A tester runs genuine, impostor and photo spoof attempts with participants who have given consent. The
+              Biometric Test App records the score, outcome and duration of every attempt.</p>
           </li>
           <li class="step">
             <span class="step-no mono">02</span>
             <h3>Export</h3>
-            <p>Each run is saved as a telemetry file with a format version and a checksum, so a file that has
-              been edited gets caught on import.</p>
+            <p>Each run is saved as a versioned session.json file with a SHA-256 checksum, so any file edited after
+              export gets caught on import. No face images leave the phone.</p>
           </li>
           <li class="step">
             <span class="step-no mono">03</span>
             <h3>Analyse</h3>
-            <p>The Security Analyst Tool imports the file, runs the statistics, and lists what it found with advice
-              on how to fix each issue.</p>
+            <p>The Security Analyst Tool validates the file, computes summary statistics and charts, and checks for
+              timing leaks, photo spoofing, error rates and missing lockouts.</p>
           </li>
           <li class="step">
             <span class="step-no mono">04</span>
-            <h3>Compare</h3>
-            <p>The tester turns on the fixes in the Test App and runs the same tests again. The Analyst Tool puts
-              the two runs side by side to show which weaknesses are gone.</p>
+            <h3>Recommend and verify</h3>
+            <p>A rule engine explains each finding and suggests a fix. The Analyst Tool cannot change an app itself;
+              demo switches in the Test App let you re-run with fixes on and compare both runs side by side.</p>
           </li>
         </ol>
       </div>
@@ -197,27 +219,27 @@
       <div class="wrap split">
         <div class="split-head">
           <h2>Who it's for</h2>
-          <p class="section-lead">App developers who use face login but have little security training. The tester
-            and the analyst are often the same person.</p>
+          <p class="section-lead">App developers who build or evaluate face login without a dedicated security team.
+            The tester and the analyst are often the same person.</p>
         </div>
         <div class="rows">
           <article class="row role">
             <h3>Tester</h3>
             <p class="role-app mono">Biometric Test App</p>
-            <p>Enrols participants, sets the match threshold, picks a scenario and runs the attempts, then exports
-              each run.</p>
+            <p>Enrols participants, sets the match threshold, picks a scenario and runs single or batched attempts,
+              then exports each session as JSON.</p>
           </article>
           <article class="row role">
             <h3>Participant</h3>
             <p class="role-app mono">Biometric Test App</p>
-            <p>Reads the consent screen and agrees before any face is captured. The tester does the rest, and can be
-              a participant too.</p>
+            <p>Reads the data notice and gives consent before any face is captured. Can decline or ask for stored
+              face data to be deleted at any time.</p>
           </article>
           <article class="row role">
             <h3>Analyst</h3>
             <p class="role-app mono">Security Analyst Tool</p>
-            <p>Imports runs, reads the findings and recommendations, and exports a PDF report to share with the
-              team.</p>
+            <p>Imports runs from the Test App or another app using the same format, reads the findings and advice,
+              and exports a report for the team.</p>
           </article>
         </div>
       </div>
@@ -227,8 +249,8 @@
     <section id="apps" class="section section-tint">
       <div class="wrap">
         <h2>The two apps</h2>
-        <p class="section-lead">Both run fully on an Android phone. Results move from one app to the other as an
-          exported file.</p>
+        <p class="section-lead">Both run offline on Android 8.0 or newer. Results move from one app to the other as a
+          checksummed JSON file.</p>
         <div class="apps">
           <article class="app">
             <div class="app-head">
@@ -236,19 +258,21 @@
               <p class="muted">For testers and participants</p>
             </div>
             <ul class="feature-list">
-              <li>Records participant consent before the camera turns on</li>
+              <li>Records participant consent before the front camera turns on</li>
               <li>Enrols a participant's face, and lets the tester re-enrol or delete participants</li>
               <li>Labels each attempt as genuine, impostor or photo spoof</li>
-              <li>Lets the tester change the match threshold to see how strict matching affects security</li>
-              <li>Times every processing step and saves the outcome of every attempt</li>
-              <li>Runs many attempts in a row to collect enough samples and test repeated guessing</li>
-              <li>Exports each run as a telemetry file</li>
+              <li>Lets the tester change the match threshold to test how strict matching affects security</li>
+              <li>Records similarity scores, attempt outcomes and processing timings</li>
+              <li>Runs repeated attempts in a row to collect samples and test repeated guessing</li>
+              <li>Exports each run as a versioned session.json file with no face images</li>
             </ul>
-            <p class="build-label">Mitigation switches, off by default</p>
+            <p class="build-label">Demo mitigation switches (off by default)</p>
+            <p class="build-note">Built into the Test App for demonstration only, so baseline and mitigated runs can
+              be compared on the same phone.</p>
             <ul class="feature-list">
               <li>A fixed response time, so timing no longer shows how close a face came</li>
               <li>A blink check that rejects printed and on-screen photos</li>
-              <li>A lockout after too many failed attempts</li>
+              <li>A lockout after too many failed attempts in a row</li>
             </ul>
           </article>
           <article class="app">
@@ -257,23 +281,176 @@
               <p class="muted">For security analysts and app developers</p>
             </div>
             <ul class="feature-list">
-              <li>Imports telemetry from the Test App, or from any app that uses the same format</li>
-              <li>Lists every imported session and shows summary statistics for each one</li>
-              <li>Charts the timings and match scores</li>
+              <li>Imports session.json from the Test App, or from any face-login app that uses the same format</li>
+              <li>Validates the schema version, required fields, duplicate IDs and SHA-256 checksum on import</li>
+              <li>Lists imported sessions and shows per-scenario summary statistics (mean, median, SD, min, max)</li>
+              <li>Charts attempt timings and similarity score distributions</li>
               <li>Tests whether accepted and rejected attempts take different amounts of time</li>
-              <li>Reports how often photo spoofs got through, the false accept and false reject rates, and
-                whether repeated failures were limited</li>
-              <li>Lists findings by severity, each with a recommended fix</li>
-              <li>Compares a run with the mitigations off against a run with them on</li>
-              <li>Exports a PDF report and deletes sessions that are no longer needed</li>
+              <li>Reports photo spoof acceptance rate, false accept and false reject rates, and consecutive failures</li>
+              <li>Lists findings by severity with plain-language recommendations (advice only; never modifies an app)</li>
+              <li>Compares a run with demo mitigations off against a run with them on</li>
+              <li>Exports a report and lets the analyst delete sessions that are no longer needed</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- screens and wireframes -->
+    <section id="screens" class="section">
+      <div class="wrap">
+        <div class="screens-head">
+          <div>
+            <h2>Screens and wireframes</h2>
+            <p class="section-lead">Twenty-six Material 3 Android wireframes (360 x 800 dp) map out every user story
+              across both apps. Switch tabs below and select any screen to inspect it full size.</p>
+          </div>
+          <div class="tab-group" role="tablist" aria-label="Choose app screens">
+            <button class="tab-btn" type="button" role="tab" id="tab-test" aria-selected="true" aria-controls="panel-test">Biometric Test App (6)</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-analyst" aria-selected="false" aria-controls="panel-analyst">Security Analyst Tool (6)</button>
+          </div>
+        </div>
+
+        <div id="panel-test" class="wireframe-grid" role="tabpanel" aria-labelledby="tab-test">
+          <button class="wf-card" type="button" data-zoom="assets/wireframes/US01_ConsentScreen.png" data-title="US01 · Consent screen" data-caption="Explains what face data is collected and records participant consent before the front camera can open.">
+            <div class="wf-frame">
+              <img src="assets/wireframes/US01_ConsentScreen.png" alt="Consent screen wireframe showing data notice, participant code input and consent checkbox" loading="lazy">
+            </div>
+            <div class="wf-meta">
+              <span class="wf-tag mono">US01 · ConsentScreen</span>
+              <h3>Consent before capture</h3>
+              <p>Shows the data notice and records agreement before the camera turns on.</p>
+            </div>
+          </button>
+
+          <button class="wf-card" type="button" data-zoom="assets/wireframes/US02_EnrolmentScreen.png" data-title="US02 · Face enrolment" data-caption="Checks that exactly one face is in frame, generates a MobileFaceNet embedding, and stores it encrypted under the participant code.">
+            <div class="wf-frame">
+              <img src="assets/wireframes/US02_EnrolmentScreen.png" alt="Enrolment screen wireframe with camera preview guide and Capture and enrol button" loading="lazy">
+            </div>
+            <div class="wf-meta">
+              <span class="wf-tag mono">US02 · EnrolmentScreen</span>
+              <h3>Face enrolment</h3>
+              <p>Captures one face inside the guide frame and saves an encrypted embedding.</p>
+            </div>
+          </button>
+
+          <button class="wf-card" type="button" data-zoom="assets/wireframes/US04_SessionSetupScreen.png" data-title="US04 · Session setup" data-caption="Lets the tester pick an enrolled participant, starting scenario (genuine, impostor or photo spoof) and planned attempt count before locking the run settings.">
+            <div class="wf-frame">
+              <img src="assets/wireframes/US04_SessionSetupScreen.png" alt="Session setup screen wireframe with participant dropdown, scenario radio buttons and attempt count" loading="lazy">
+            </div>
+            <div class="wf-meta">
+              <span class="wf-tag mono">US04 · SessionSetupScreen</span>
+              <h3>Session setup</h3>
+              <p>Picks a participant, starting scenario and batch size before starting a run.</p>
+            </div>
+          </button>
+
+          <button class="wf-card" type="button" data-zoom="assets/wireframes/US07_AuthenticationScreen.png" data-title="US07 · Live attempt and step timings" data-caption="Displays the attempt decision, cosine similarity score against the threshold, and per-step monotonic clock durations (capture, detect, embed, compare, total).">
+            <div class="wf-frame">
+              <img src="assets/wireframes/US07_AuthenticationScreen.png" alt="Authentication screen wireframe showing similarity score 0.73 and per-step timing table" loading="lazy">
+            </div>
+            <div class="wf-meta">
+              <span class="wf-tag mono">US07 · AuthenticationScreen</span>
+              <h3>Attempt and step timings</h3>
+              <p>Shows the match score, decision and monotonic clock timing for each step.</p>
+            </div>
+          </button>
+
+          <button class="wf-card" type="button" data-zoom="assets/wireframes/US06_SettingsScreen.png" data-title="US06, US11-US13 · Threshold and demo switches" data-caption="Sets the cosine similarity threshold and toggles the three demo mitigation switches (fixed response time, blink liveness check, failed-attempt lockout) between runs.">
+            <div class="wf-frame">
+              <img src="assets/wireframes/US06_SettingsScreen.png" alt="Settings screen wireframe with match threshold slider and three mitigation switches off by default" loading="lazy">
+            </div>
+            <div class="wf-meta">
+              <span class="wf-tag mono">US06, US11-13 · SettingsScreen</span>
+              <h3>Threshold and switches</h3>
+              <p>Adjusts the match threshold and the three demo mitigation switches between runs.</p>
+            </div>
+          </button>
+
+          <button class="wf-card" type="button" data-zoom="assets/wireframes/US10_ExportScreen.png" data-title="US10 · Export telemetry" data-caption="Exports ended sessions as versioned session.json with active mitigation settings and a SHA-256 checksum, containing participant codes only.">
+            <div class="wf-frame">
+              <img src="assets/wireframes/US10_ExportScreen.png" alt="Export screen wireframe listing completed sessions with Save to device and Share buttons" loading="lazy">
+            </div>
+            <div class="wf-meta">
+              <span class="wf-tag mono">US10 · ExportScreen</span>
+              <h3>Export telemetry</h3>
+              <p>Saves or shares ended runs as checksummed JSON without face images.</p>
+            </div>
+          </button>
+        </div>
+
+        <div id="panel-analyst" class="wireframe-grid" role="tabpanel" aria-labelledby="tab-analyst" hidden>
+          <button class="wf-card" type="button" data-zoom="assets/wireframes/US14_ImportScreen.png" data-title="US14 · Import and validation" data-caption="Checks the JSON format version, SHA-256 checksum and duplicate session ID before saving an imported session.">
+            <div class="wf-frame">
+              <img src="assets/wireframes/US14_ImportScreen.png" alt="Import screen wireframe showing format, checksum and duplicate validation checks" loading="lazy">
+            </div>
+            <div class="wf-meta">
+              <span class="wf-tag mono">US14 · ImportScreen</span>
+              <h3>Import and validation</h3>
+              <p>Checks format version, checksum and duplicates before saving a file.</p>
+            </div>
+          </button>
+
+          <button class="wf-card" type="button" data-zoom="assets/wireframes/US16_StatisticsScreen.png" data-title="US16 · Summary statistics" data-caption="Computes count, mean, median, standard deviation, min and max for timings and similarity scores, filterable by scenario and decision.">
+            <div class="wf-frame">
+              <img src="assets/wireframes/US16_StatisticsScreen.png" alt="Statistics screen wireframe showing summary tables for total time and similarity score" loading="lazy">
+            </div>
+            <div class="wf-meta">
+              <span class="wf-tag mono">US16 · StatisticsScreen</span>
+              <h3>Summary statistics</h3>
+              <p>Breaks down timings and similarity scores by scenario and decision.</p>
+            </div>
+          </button>
+
+          <button class="wf-card" type="button" data-zoom="assets/wireframes/US17_ChartScreen.png" data-title="US17 · Timing and score charts" data-caption="Plots accepted versus rejected timings across Total, Capture, Detect, Embed and Compare steps alongside the similarity score histogram.">
+            <div class="wf-frame">
+              <img src="assets/wireframes/US17_ChartScreen.png" alt="Chart screen wireframe showing accepted vs rejected timing bars and score distribution histogram" loading="lazy">
+            </div>
+            <div class="wf-meta">
+              <span class="wf-tag mono">US17 · ChartScreen</span>
+              <h3>Timing and score charts</h3>
+              <p>Plots step timings by decision and the similarity score distribution.</p>
+            </div>
+          </button>
+
+          <button class="wf-card" type="button" data-zoom="assets/wireframes/US23_FindingsScreen.png" data-title="US23 · Findings and recommendations" data-caption="Lists detected issues ordered by severity and shows the plain-language recommendation and reason matched from rules.json.">
+            <div class="wf-frame">
+              <img src="assets/wireframes/US23_FindingsScreen.png" alt="Findings screen wireframe showing High and Medium cards with What to change and Why advice" loading="lazy">
+            </div>
+            <div class="wf-meta">
+              <span class="wf-tag mono">US23 · FindingsScreen</span>
+              <h3>Findings and advice</h3>
+              <p>Ranks issues by severity and explains what to change and why.</p>
+            </div>
+          </button>
+
+          <button class="wf-card" type="button" data-zoom="assets/wireframes/US24_ComparisonScreen.png" data-title="US24 · Compare runs (off vs on)" data-caption="Places a baseline run next to a mitigated run to verify whether timing gaps, photo spoof acceptance and lockout findings are resolved.">
+            <div class="wf-frame">
+              <img src="assets/wireframes/US24_ComparisonScreen.png" alt="Comparison screen wireframe comparing metrics and finding statuses with mitigations off and on" loading="lazy">
+            </div>
+            <div class="wf-meta">
+              <span class="wf-tag mono">US24 · ComparisonScreen</span>
+              <h3>Compare runs</h3>
+              <p>Puts baseline and mitigated runs side by side to check each fix.</p>
+            </div>
+          </button>
+
+          <button class="wf-card" type="button" data-zoom="assets/wireframes/US25_ReportScreen.png" data-title="US25 · Export PDF report" data-caption="Builds a shareable PDF report with session metadata, charts, findings and recommendations, carrying participant codes only.">
+            <div class="wf-frame">
+              <img src="assets/wireframes/US25_ReportScreen.png" alt="Report screen wireframe showing report checklist, PDF preview and Export PDF report button" loading="lazy">
+            </div>
+            <div class="wf-meta">
+              <span class="wf-tag mono">US25 · ReportScreen</span>
+              <h3>Export PDF report</h3>
+              <p>Packages session details, charts and recommendations without face data.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- threats -->
-    <section id="threats" class="section">
+    <section id="threats" class="section section-tint">
       <div class="wrap">
         <h2>Five attacks it tests against</h2>
         <p class="section-lead">Each one comes from how face login gets broken in practice. The first three are
@@ -291,25 +468,26 @@
               <p>The attacker times each failed try. If near misses take longer to reject, every failure tells
                 them how close they came.</p>
             </div>
-            <p role="cell">Runs a statistical test on accepted and rejected attempts to see whether their timings
-              differ.</p>
-            <p role="cell" class="fix">Give every attempt the same response time.</p>
+            <p role="cell">Runs a Mann-Whitney U test (and Welch t-test for mean gap) on accepted and rejected
+              attempt timings to see whether they differ.</p>
+            <p role="cell" class="fix">Pad every attempt to the same fixed response time.</p>
           </div>
           <div class="threat" role="row">
             <div role="cell">
               <h3>Photo spoofing</h3>
-              <p>The attacker holds up a photo of the victim, taken from social media.</p>
+              <p>The attacker holds up a printed photo or a picture of the victim from social media.</p>
             </div>
-            <p role="cell">Counts how many photo spoof attempts were accepted.</p>
-            <p role="cell" class="fix">Add a liveness check, such as asking for a blink.</p>
+            <p role="cell">Counts how many photo spoof attempts were accepted and computes the spoof acceptance
+              rate.</p>
+            <p role="cell" class="fix">Add a liveness check, such as asking for a blink before matching.</p>
           </div>
           <div class="threat" role="row">
             <div role="cell">
               <h3>Repeated guessing</h3>
-              <p>The attacker keeps trying until one attempt passes.</p>
+              <p>The attacker keeps trying until one attempt passes by chance.</p>
             </div>
-            <p role="cell">Checks whether failed attempts in a row were ever limited.</p>
-            <p role="cell" class="fix">Lock face login after too many failures.</p>
+            <p role="cell">Measures the longest run of consecutive failures and checks whether a lockout fired.</p>
+            <p role="cell" class="fix">Lock face login after too many failures in a row.</p>
           </div>
           <div class="threat" role="row">
             <div role="cell">
@@ -317,7 +495,7 @@
               <p>Someone with a lost or unlocked phone opens the Test App's data or its exported files.</p>
             </div>
             <p role="cell">Keeps participant screens behind a PIN or the phone's screen lock.</p>
-            <p role="cell" class="fix">Face data is encrypted with a key in the Android Keystore, and exports never
+            <p role="cell" class="fix">Face embeddings are encrypted with an Android Keystore key, and exports never
               contain faces.</p>
           </div>
           <div class="threat" role="row">
@@ -325,15 +503,15 @@
               <h3>Tampered telemetry</h3>
               <p>A telemetry file is edited after export so the analysis hides a weakness.</p>
             </div>
-            <p role="cell">Checks the format and checksum of every file on import.</p>
-            <p role="cell" class="fix">A file that fails either check is rejected and never saved.</p>
+            <p role="cell">Validates the format version, schema and SHA-256 checksum on import.</p>
+            <p role="cell" class="fix">Any file that fails validation is rejected and never saved.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- privacy -->
-    <section id="privacy" class="section section-tint">
+    <section id="privacy" class="section">
       <div class="wrap split">
         <div class="split-head">
           <h2>Private by design</h2>
@@ -343,8 +521,8 @@
         <div class="rows">
           <article class="row">
             <h3>Stays on the phone</h3>
-            <p>There is no server and no internet connection. Test data only leaves the device when someone
-              exports it.</p>
+            <p>There is no backend server and no network permission. Test data only leaves the device when the
+              tester exports a file.</p>
           </article>
           <article class="row">
             <h3>Consent comes first</h3>
@@ -352,85 +530,223 @@
           </article>
           <article class="row">
             <h3>Codes instead of names</h3>
-            <p>Participants are known by a code. Exported files and PDF reports carry those codes, never face images
-              or face embeddings.</p>
+            <p>Participants are known by a code such as P01. Exported JSON files and reports carry those codes,
+              never face images or embeddings.</p>
           </article>
           <article class="row">
             <h3>Encrypted, logged and deletable</h3>
-            <p>Face embeddings are stored encrypted. Both apps keep a log of enrolments, imports, exports and
-              deletions, and any participant or session can be deleted at any time.</p>
+            <p>Face embeddings are encrypted with a key in Android Keystore. Both apps keep a local audit log of
+              enrolments, imports, exports and deletions, and any participant or session can be deleted cleanly.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- tech -->
-    <section id="built" class="section">
+    <!-- tech and architecture -->
+    <section id="built" class="section section-tint">
       <div class="wrap">
         <div class="split">
           <div class="split-head">
             <h2>How it's built</h2>
-            <p class="section-lead">Native Android, with the face model running on the phone.</p>
-            <p class="body-copy">Both apps follow a Boundary, Control, Entity structure, so screens, logic and
-              data can change separately. Recommendations come from a rules file, so the advice can be updated
-              without touching code. The telemetry format has a version number, which keeps older exports
-              readable.</p>
-            <p class="body-copy">Tools like MobSF and NowSecure scan for general mobile app weaknesses. This project
-              looks only at biometric login and is meant to sit next to them.</p>
+            <p class="section-lead">Native Android, with a custom on-device face pipeline so every step can be timed
+              and scored.</p>
+            <p class="body-copy">Both apps follow a Boundary, Control, Entity structure and share Material 3
+              components through a ui-common module. Recommendations come from a bundled rules.json catalogue (rules
+              R01 to R05), so advice can be updated without changing Kotlin code.</p>
+            <p class="body-copy">General scanners like MobSF and NowSecure test the whole app for standard mobile
+              vulnerabilities. This project focuses only on face authentication telemetry and sits beside them.</p>
           </div>
           <dl class="stack">
-            <div><dt>Language and UI</dt><dd>Kotlin, Jetpack Compose</dd></div>
+            <div><dt>Platform</dt><dd>Android 8.0+ (API 26), target SDK 37</dd></div>
+            <div><dt>Language and UI</dt><dd>Kotlin, Jetpack Compose, ui-common</dd></div>
             <div><dt>Camera</dt><dd>CameraX</dd></div>
             <div><dt>Face detection</dt><dd>Google ML Kit</dd></div>
             <div><dt>Face matching</dt><dd>MobileFaceNet on LiteRT, cosine similarity</dd></div>
-            <div><dt>Storage</dt><dd>Room (SQLite), one database per app</dd></div>
-            <div><dt>Statistics</dt><dd>Apache Commons Statistics</dd></div>
+            <div><dt>Storage</dt><dd>Room (SQLite) per app, Android Keystore AES</dd></div>
+            <div><dt>Statistics</dt><dd>Apache Commons Statistics (Mann-Whitney U, Welch t-test)</dd></div>
             <div><dt>Charts</dt><dd>Vico</dd></div>
-            <div><dt>Telemetry</dt><dd>Versioned JSON with a checksum</dd></div>
-            <div><dt>Reports</dt><dd>PDF export</dd></div>
+            <div><dt>Telemetry</dt><dd>session.json v1.0 with SHA-256 checksum</dd></div>
+            <div><dt>Rules and reports</dt><dd>rules.json v1.0 (R01-R05), PDF export</dd></div>
           </dl>
         </div>
+
+        <div class="arch-block">
+          <h3>System architecture</h3>
+          <p class="arch-lead">Intended two-app BCE architecture linking the Biometric Test App and Security Analyst
+            Tool over a single offline session.json handoff. Select the diagram to inspect it full size.</p>
+          <button class="arch-figure" type="button" data-zoom="assets/architecture.png" data-title="System Architecture Diagram" data-caption="Two offline Android apps structured with Boundary, Control and Entity layers, sharing ui-common and exchanging checksummed session.json telemetry.">
+            <img src="assets/architecture.png" alt="System architecture diagram showing Biometric Test App and Security Analyst Tool BCE layers linked by session.json" loading="lazy">
+            <span class="arch-cap">
+              <span>Figure from Design Specification v0.5 (Section 3.3)</span>
+              <span class="mono">Click to zoom</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="compare-block">
+          <h3>How it compares to existing tools</h3>
+          <div class="table-scroll">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Criteria</th>
+                  <th scope="col">Nok Nok S3</th>
+                  <th scope="col">MobSF</th>
+                  <th scope="col">NowSecure</th>
+                  <th scope="col" class="ours">Our tool</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Primary purpose</th>
+                  <td>Authentication management</td>
+                  <td>General mobile security testing</td>
+                  <td>Enterprise mobile security testing</td>
+                  <td class="ours">Face authentication assessment</td>
+                </tr>
+                <tr>
+                  <th scope="row">Approach</th>
+                  <td>Risk signals and policies</td>
+                  <td>Static and dynamic analysis</td>
+                  <td>Automated app security testing</td>
+                  <td class="ours">Statistical telemetry analysis</td>
+                </tr>
+                <tr>
+                  <th scope="row">Face biometric focus</th>
+                  <td>Not its primary focus</td>
+                  <td>Not its primary focus</td>
+                  <td>Not its primary focus</td>
+                  <td class="ours">Dedicated focus</td>
+                </tr>
+                <tr>
+                  <th scope="row">FAR, FRR and spoof checks</th>
+                  <td>Not a documented core feature</td>
+                  <td>Not a documented core feature</td>
+                  <td>Not a documented core feature</td>
+                  <td class="ours">Supported with plain-language advice</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- scope -->
-    <section id="scope" class="section section-tint">
+    <!-- progress and scope -->
+    <section id="scope" class="section">
       <div class="wrap">
-        <h2>Scope and what's next</h2>
-        <p class="section-lead">The requirements were written up in November 2026. Building the apps comes
-          next.</p>
+        <h2>Progress and scope</h2>
+        <p class="section-lead">As of Week 10 (December 2026), all requirements, system design documents, 26
+          wireframes and a working mid-point prototype are complete. Full persistence, timing checks and testing
+          follow in Session 2.</p>
         <div class="scope">
           <article class="scope-col">
-            <h3>First release</h3>
+            <p class="scope-kicker done mono">Done · Mid-point prototype (Dec 2026)</p>
+            <h3>Working today</h3>
             <ul class="feature-list">
-              <li>The Biometric Test App and the Security Analyst Tool</li>
-              <li>Face authentication</li>
-              <li>Checks for timing leaks, photo spoofing, error rates and attempt limits</li>
-              <li>Plain-language recommendations from a rules file</li>
+              <li>Test App: participant consent, face enrolment and participant management</li>
+              <li>Test App: genuine, impostor and photo spoof attempts with configurable match threshold and repeated runs</li>
+              <li>Test App: cosine similarity scores, total processing duration and JSON telemetry export</li>
+              <li>Analyst Tool: JSON import, validation and session browsing</li>
+              <li>Analyst Tool: FAR, FRR and photo spoof acceptance rates, summary statistics and charts</li>
+              <li>Analyst Tool: rule-based findings, plain-language recommendations and on-screen report summary</li>
             </ul>
           </article>
           <article class="scope-col">
-            <h3>Stretch goals</h3>
+            <p class="scope-kicker mono">Next · Session 2 (Weeks 12-20)</p>
+            <h3>Next milestone</h3>
             <ul class="feature-list">
-              <li>Fingerprint and other biometric methods</li>
-              <li>Recommendations written by a large language model, behind the same interface as the rules</li>
+              <li>Local Room databases for both apps and Android Keystore encryption for embeddings</li>
+              <li>Per-step monotonic clock timings, Mann-Whitney U timing leak check and lockout check</li>
+              <li>Externalised rules.json catalogue, demo mitigation switches (US11-US13) and off-vs-on comparison (US24)</li>
+              <li>PDF report export (US25) and full audit logging</li>
+              <li>JUnit 5 unit tests, Room instrumented tests and physical-phone timing verification</li>
             </ul>
-            <p class="scope-note">The tool only reports the weaknesses it has checks for. It won't discover new
-              kinds of vulnerability.</p>
           </article>
+        </div>
+
+        <div class="scope-stretch">
+          <div>
+            <h3>Stretch goals</h3>
+            <p>Adding fingerprint and other biometric methods, plus an optional LLM recommendation engine behind the
+              same RecommendationEngine interface.</p>
+          </div>
+          <div>
+            <h3>Scope boundaries</h3>
+            <p>The tool only reports weaknesses covered by its checks and only recommends fixes. It does not discover
+              unknown vulnerability classes or modify the app being tested.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!--
-      Demo section: add this back once the apps have screenshots or a demo video.
-      <section id="demo" class="section">
-        <div class="wrap">
-          <h2>See it running</h2>
-          <img src="assets/screenshot-1.png" alt="...">
+    <!-- documentation -->
+    <section id="docs" class="section section-tint">
+      <div class="wrap">
+        <h2>Project documentation</h2>
+        <p class="section-lead">Week 10 deliverables from Submission 3 (December 2026). Open any PDF directly in the
+          browser or download a local copy.</p>
+        <div class="docs-grid">
+          <article class="doc-card">
+            <div class="doc-meta mono">
+              <span class="doc-ver">Version 0.5</span>
+              <span>PDF · 78 pages · 12.9 MB</span>
+            </div>
+            <h3>Design Specification</h3>
+            <p>System environment, Level 1 DFD, BCE architecture, 11 activity diagrams, 31 sequence and BCE class
+              diagrams, all 26 Android wireframes, database ERDs, session.json and rules.json schemas, and the test
+              plan.</p>
+            <div class="doc-actions">
+              <a class="btn btn-primary btn-small" href="docs/FYP-26-S4-09_DesignSpecification.pdf" target="_blank" rel="noopener">View PDF</a>
+              <a class="btn btn-secondary btn-small" href="docs/FYP-26-S4-09_DesignSpecification.pdf" download>Download</a>
+            </div>
+          </article>
+
+          <article class="doc-card">
+            <div class="doc-meta mono">
+              <span class="doc-ver">Version 0.6</span>
+              <span>PDF · 56 pages · 3.9 MB</span>
+            </div>
+            <h3>Preliminary Technical Manual</h3>
+            <p>Compiled project reference covering the problem statement, vision, competitor comparison, SWOT,
+              business model, statistical preprocessing, WBS, project charter, full requirements, risk register and
+              weekly meeting minutes.</p>
+            <div class="doc-actions">
+              <a class="btn btn-primary btn-small" href="docs/FYP-26-S4-09_PrelimTechManual.pdf" target="_blank" rel="noopener">View PDF</a>
+              <a class="btn btn-secondary btn-small" href="docs/FYP-26-S4-09_PrelimTechManual.pdf" download>Download</a>
+            </div>
+          </article>
+
+          <article class="doc-card">
+            <div class="doc-meta mono">
+              <span class="doc-ver">Version 1.1</span>
+              <span>PDF · 12 pages · 0.7 MB</span>
+            </div>
+            <h3>Preliminary User Manual</h3>
+            <p>First-time user guide covering Android 8.0+ prerequisites, APK installation for both apps, and a
+              screen-by-screen walkthrough of the mid-point prototype.</p>
+            <div class="doc-actions">
+              <a class="btn btn-primary btn-small" href="docs/FYP-26-S4-09_PrelimUserManual.pdf" target="_blank" rel="noopener">View PDF</a>
+              <a class="btn btn-secondary btn-small" href="docs/FYP-26-S4-09_PrelimUserManual.pdf" download>Download</a>
+            </div>
+          </article>
+
+          <article class="doc-card">
+            <div class="doc-meta mono">
+              <span class="doc-ver">26 slides</span>
+              <span>PDF · 2.2 MB</span>
+            </div>
+            <h3>Week 10 Presentation Slides</h3>
+            <p>Progress review deck covering research motivation, market gap, design decisions, implemented
+              prototype features, Kanban workflow, RACI matrix and project timeline.</p>
+            <div class="doc-actions">
+              <a class="btn btn-primary btn-small" href="docs/FYP-26-S4-09_PresentationSlides.pdf" target="_blank" rel="noopener">View PDF</a>
+              <a class="btn btn-secondary btn-small" href="docs/FYP-26-S4-09_PresentationSlides.pdf" download>Download</a>
+            </div>
+          </article>
         </div>
-      </section>
-    -->
+      </div>
+    </section>
 
     <!-- team -->
     <section id="team" class="section">
@@ -467,7 +783,7 @@
             </div>
           </li>
         </ul>
-        <p class="supervisor">Supervisor <strong>Lim Min Han</strong> <span class="dot" aria-hidden="true">·</span> Assessor <strong>Mr Tian Sion Hu</strong></p>
+        <p class="supervisor">Supervisor <strong>Lim Min Han</strong> <span class="dot" aria-hidden="true">·</span> Assessor <strong>Mr Tian Sion Hui</strong></p>
       </div>
     </section>
 
@@ -481,10 +797,63 @@
       </div>
       <div class="footer-links">
         <a href="https://github.com/SpycrabSXL/October-2026-SIM-UOW-FYP">GitHub repository</a>
+        <a href="#docs">Week 10 documentation</a>
       </div>
     </div>
     <p class="wrap copyright">© 2026 FYP-26-S4-09</p>
   </footer>
+
+  <!-- full-size viewer for wireframes and architecture diagram -->
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-title" class="lightbox-title"></span>
+        <button id="lightbox-close" class="lightbox-close" type="button">Close</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // wireframe app tabs
+    const tabs = document.querySelectorAll('.tab-btn');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('aria-controls');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          const panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !active;
+        });
+      });
+    });
+
+    // click-to-zoom dialog for wireframes and architecture diagram
+    const dialog = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbCaption = document.getElementById('lightbox-caption');
+
+    document.querySelectorAll('[data-zoom]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lbImg.src = btn.dataset.zoom;
+        lbImg.alt = btn.dataset.title || '';
+        lbTitle.textContent = btn.dataset.title || '';
+        lbCaption.textContent = btn.dataset.caption || '';
+        dialog.showModal();
+      });
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', () => dialog.close());
+    // close when clicking outside the inner box
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  </script>
 
 </body>
 </html>
